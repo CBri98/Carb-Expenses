@@ -53,7 +53,7 @@ New-NetFirewallRule -DisplayName "Carbexpenses Frontend LAN" -Direction Inbound 
 
 Non esporre questa porta direttamente su Internet: per l'accesso esterno usare HTTPS e un reverse proxy autenticato.
 
-In `development` il seed crea l’utente configurato da `DEMO_USER_EMAIL` e `DEMO_USER_PASSWORD`, quattro etichette, venticinque spese dimostrative distribuite su più mesi e sette regole ricorrenti rappresentative. In produzione non crea dati demo.
+In `development` e `production` il seed crea l’utente configurato da `DEMO_USER_EMAIL` e `DEMO_USER_PASSWORD`, quattro etichette, venticinque spese dimostrative distribuite su più mesi e sette regole ricorrenti rappresentative, oltre a promemoria e notifiche. Le credenziali predefinite sono `demo@expense.local` / `DemoExpense2026!`. Il seed viene eseguito automaticamente all’avvio del container backend; per applicare la modifica a uno stack esistente, eseguire `docker compose up -d --build backend`. Per eseguirlo manualmente sul container già aggiornato: `docker compose exec backend npm run db:seed --workspace @carbexpenses/backend`. Un account demo già presente conserva la password corrente.
 
 ## Funzionalità disponibili
 

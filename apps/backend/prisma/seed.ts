@@ -101,7 +101,7 @@ async function seed(): Promise<void> {
     }
   });
 
-  if (process.env['NODE_ENV'] === 'development') {
+  if (['development', 'production'].includes(process.env['NODE_ENV'] ?? '')) {
     const demoUser = await seedDemoUser();
     await seedDemoExpenses(demoUser.id);
     await seedDemoNotifications(demoUser.id);
